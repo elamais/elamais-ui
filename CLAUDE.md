@@ -43,7 +43,10 @@ inventar cores fora dos tokens).
   referência `db/schema.sql`, segurança/LGPD) e o artefato:
   https://claude.ai/artifact/MvcfSqPYwTHGQJctvFPBq7
 - **Idioma**: código, APIs, commits e README em inglês; discussões/docs de negócio em PT.
-- **Branches**: trabalho na `develop`; `main` recebe merge via PR.
+- **Branches = ambientes (15/11)**: `develop` → dev, `qa` → qa, `sandbox` → sandbox,
+  `main` → prod. Trabalho na `develop`; promover = merge na branch do ambiente
+  seguinte (o push faz o deploy). Nunca disparar deploy de qa/sandbox/prod a partir
+  da `develop`. Pacotes (`elamais-pkg`, `elamais-ui`): só `develop`/`main` + tag.
 - **NUNCA mencionar multi-tenant/white label.** O programa de pontos é **XP**
   (cashback está congelado — nunca reintroduzir saldo em R$).
 - "Cadastral ≠ impeditivo": preços/quotas/parâmetros são dados de backoffice, não código.
