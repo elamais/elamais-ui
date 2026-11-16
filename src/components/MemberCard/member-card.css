@@ -67,10 +67,13 @@
   gap: var(--space-5);
 }
 
+/* min-width: 0 lets the column shrink below its longest word, so a long
+   name wraps inside the card instead of widening it. */
 .ela-member-card__fields {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
 
 .ela-member-card__field {
@@ -95,6 +98,8 @@
   text-transform: uppercase;
   font-weight: var(--fw-semibold);
   color: var(--text-on-brand);
+  /* A name with no spaces still breaks before the card edge. */
+  overflow-wrap: anywhere;
 }
 
 .ela-member-card__dates {
