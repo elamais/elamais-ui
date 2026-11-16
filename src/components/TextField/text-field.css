@@ -77,3 +77,21 @@
   font-weight: var(--fw-medium);
   color: var(--error);
 }
+
+/* endAdornment: the control sits inside the input's right edge, so the
+   text stops short of it (44px target + 4px inset + the usual padding). */
+.ela-textfield__control {
+  position: relative;
+}
+
+.ela-textfield--adorned .ela-textfield__input {
+  padding-right: calc(var(--space-4) + 48px);
+}
+
+.ela-textfield__adornment {
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  display: flex;
+  transform: translateY(-50%);
+}

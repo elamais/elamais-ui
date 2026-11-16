@@ -61,7 +61,8 @@ declare system fallbacks.
 | Component | Purpose |
 | --- | --- |
 | `Button` | `primary` / `secondary` / `ghost` / `destructive`; `loading`, `disabled`, `fullWidth`. 52px mobile / 48px desktop. |
-| `TextField` | Labelled input with hint and error state (`aria-invalid` + linked message). |
+| `TextField` | Labelled input with hint and error state (`aria-invalid` + linked message); `endAdornment` lays a control (up to 44px) inside the field's right edge. |
+| `PasswordField` | `TextField` with a show/hide toggle (eye icon, 44px, `aria-pressed` + `aria-controls`, `toggleLabel` defaults to "Mostrar senha"). Always starts hidden and hides again when its form is submitted; `name`/`autoComplete` reach the input, so password managers keep working. |
 | `CheckboxField` | Checkbox row: `label` (node, e.g. with a Badge), `description`, `error`, `disabled`, `id`, controlled `checked`/`onChange`, `indeterminate` (dash + `aria-checked="mixed"`). Whole row is a 44px target. |
 | `CheckboxGroup` | Titled fieldset (`title`, `description`, `error`, `disabled`) of CheckboxFields with an optional tri-state "Marcar/Desmarcar todas" toggle (`selectAll={{ checked, total, onChange(next) }}`). |
 | `Chip` | Selectable category chip (`aria-pressed`, 44px touch target). |

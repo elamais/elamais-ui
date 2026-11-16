@@ -30,6 +30,7 @@ export * from "./components/CycleToggle";
 export * from "./components/EmptyState";
 export * from "./components/MemberCard";
 export * from "./components/Modal";
+export * from "./components/PasswordField";
 export * from "./components/PlanCard";
 export * from "./components/RatingStars";
 export * from "./components/RichTextEditor";

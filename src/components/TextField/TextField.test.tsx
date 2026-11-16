@@ -48,4 +48,25 @@ describe("TextField", () => {
     render(<TextField label="Plano" disabled value="Master" readOnly />);
     expect(screen.getByLabelText("Plano")).toBeDisabled();
   });
+
+  it("lays an end adornment inside the field", () => {
+    render(
+      <TextField
+        label="Senha"
+        endAdornment={<button type="button">Mostrar</button>}
+      />,
+    );
+    const input = screen.getByLabelText("Senha");
+    const adornment = screen.getByRole("button", { name: "Mostrar" });
+    expect(input.closest(".ela-textfield")).toHaveClass("ela-textfield--adorned");
+    expect(input.parentElement).toHaveClass("ela-textfield__control");
+    expect(adornment.closest(".ela-textfield__control")).toBe(input.parentElement);
+  });
+
+  it("renders the bare input without an adornment", () => {
+    render(<TextField label="Nome" />);
+    const input = screen.getByLabelText("Nome");
+    expect(input.closest(".ela-textfield")).not.toHaveClass("ela-textfield--adorned");
+    expect(input.parentElement).toHaveClass("ela-textfield");
+  });
 });
