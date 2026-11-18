@@ -43,7 +43,7 @@ inventar cores fora dos tokens).
   referência `db/schema.sql`, segurança/LGPD) e o artefato:
   https://claude.ai/artifact/MvcfSqPYwTHGQJctvFPBq7
 - **Idioma**: código, APIs, commits e README em inglês; discussões/docs de negócio em PT.
-- **Branches**: trabalho na `develop`; `main` recebe merge via PR. Versões por
+- **Branches**: trabalho na `develop`; `main` recebe a `develop` por push direto (fast-forward), sem PR (18/11). Versões por
   **tag** — sem branch por ambiente (isso é só das APIs e dos fronts, 15/11).
 - **NUNCA mencionar multi-tenant/white label.** O programa de pontos é **XP**
   (cashback está congelado — nunca reintroduzir saldo em R$).
