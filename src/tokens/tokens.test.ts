@@ -72,3 +72,60 @@ describe("colour contrast", () => {
     ).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe("night palette (novo layout, 18/11)", () => {
+  const night = tokens.night;
+  const darkSurfaces = [
+    night.color.ameixa,
+    night.color.ameixaProfunda,
+    night.glass.panel.solid,
+    night.glass.light.solid,
+    night.glass.field.solid,
+  ];
+
+  it("keeps the design's colours exactly", () => {
+    expect(night.color.ameixa).toBe("#3D122E");
+    expect(night.color.ameixaProfunda).toBe("#2A0F22");
+    expect(night.color.vinho).toBe("#6A2148");
+    expect(night.color.bege).toBe("#DAA67A");
+    expect(night.color.champagne).toBe("#E5D8CD");
+    expect(night.color.lilasSuave).toBe("#CDBFC6");
+    expect(night.background.top).toBe(night.color.ameixa);
+    expect(night.background.bottom).toBe(night.color.ameixaProfunda);
+  });
+
+  it("keeps every text tone readable (AA) on every dark surface", () => {
+    const inks = [
+      night.color.branco,
+      night.color.champagne,
+      night.color.lilasSuave,
+      night.color.bege,
+      night.semantic.error.fg,
+      night.semantic.success.fg,
+      night.semantic.warning.fg,
+      night.semantic.info.fg,
+    ];
+    for (const ink of inks) {
+      for (const surface of darkSurfaces) {
+        expect(contrast(ink, surface)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("keeps the plum label readable on the beige button", () => {
+    expect(contrast(night.color.ameixa, night.color.bege)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("never goes above weight 500", () => {
+    const styles = Object.entries(night.typography).filter(([key]) => key !== "weight");
+    for (const [, style] of styles) {
+      expect((style as { weight: number }).weight).toBeLessThanOrEqual(500);
+    }
+    expect(Math.max(...Object.values(night.typography.weight))).toBe(500);
+  });
+
+  it("leaves the light palette untouched", () => {
+    expect(tokens.color.brand.plum.base).toBe("#42102B");
+    expect(tokens.color.surface.page).toBe("#FAF8F5");
+  });
+});

@@ -7,6 +7,7 @@ Vite em modo biblioteca, ESM + d.ts) consumidos pelos 4 apps via dependência
 inventar cores fora dos tokens).
 
 - Champagne (#DAA67A) é DECORATIVO; texto usa #9B5E2A e ícones #C48855 (contraste AA). Fonte única das cores: design-reference/tokens.json (manual oficial).
+- Paleta noturna (0.9.0, 18/11): grupo `night` no tokens.json / `--night-*` no CSS, só para os apps da assinante (web, iOS, Android — novo layout escuro). Aditiva: nunca alterar a paleta clara, que o site e os backoffices usam. No escuro o bege #DAA67A é texto (AA ≥ 7:1 sobre ameixa); pesos só 200–500.
 - Tom de voz nos microtextos: feminino, elegante, "valor, não preço" — textos
   fazem parte dos componentes (empty states, erros).
 - Componentes-chave do produto: tela de código/QR com countdown, carteirinha de

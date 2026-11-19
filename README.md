@@ -126,6 +126,17 @@ tokens.radius.lg;             // 16
 Never hard-code colors in app code — use the CSS variables
 (`var(--ela-plum)`, `var(--text-gold)`, ...) or the `tokens` object.
 
+### Night palette (subscriber apps, since 0.9.0)
+
+The subscriber apps (web, iOS, Android) use a dark plum background with
+frosted-glass surfaces. Its tokens are additive and live apart from the light
+palette: `tokens.night` in the typed object and `--night-*` custom properties
+in CSS (`--night-background`, `--night-glass-light`, `--night-bege`, ...).
+Platform measures (iOS and Android radii, heights, gutters) sit in
+`tokens.night.platform`; the web follows the iOS variant. The site and the
+back offices keep the light palette. Weights stop at 500 — the night type
+scale uses 200, 300, 400 and 500 only.
+
 ## Accessibility rules
 
 - **Champagne (`#DAA67A`) is decorative only.** Text on light surfaces uses

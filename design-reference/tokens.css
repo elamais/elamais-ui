@@ -96,3 +96,65 @@
     --fs-button: 16px;
   }
 }
+
+/* Night palette (novo layout, 18/11): the subscriber apps (web, iOS,
+   Android) live on a dark plum background with frosted-glass surfaces.
+   Additive — nothing above changes, so the site and the back offices keep
+   the light palette. Source: design-reference/tokens.json → "night". */
+:root {
+  --night-ameixa:          #3D122E;
+  --night-ameixa-profunda: #2A0F22;
+  --night-vinho:           #6A2148;
+  --night-bege:            #DAA67A;
+  --night-bege-hover:      #E9C3A2;
+  --night-champagne:       #E5D8CD;
+  --night-lilas-suave:     #CDBFC6;
+  --night-lilas-capa:      #EFE6EE;
+  --night-uva-escuro:      #4C2A53;
+  --night-lilas-queimado:  #A18198;
+  --night-branco:          #FFFFFF;
+
+  --night-divider:        rgba(229,216,205,.20);
+  --night-monogram:       rgba(218,166,122,.14);
+  --night-row-badge:      rgba(218,166,122,.16);
+  --night-tab-active:     rgba(218,166,122,.16);
+  --night-perforation:    rgba(218,166,122,.50);
+  --night-toggle-off:     rgba(255,255,255,.22);
+  --night-skeleton-row:   rgba(255,255,255,.05);
+  --night-skeleton-base:  rgba(255,255,255,.06);
+  --night-skeleton-shine: rgba(255,255,255,.18);
+  --night-scrim:          rgba(42,15,34,.72);
+
+  --night-error:   #F4A9A0; --night-error-surface:   rgba(244,169,160,.14);
+  --night-success: #A8D8B9; --night-success-surface: rgba(168,216,185,.14);
+  --night-warning: #EDCB8E; --night-warning-surface: rgba(237,203,142,.14);
+  --night-info:    #BFC9EC; --night-info-surface:    rgba(191,201,236,.14);
+
+  --night-background:
+    radial-gradient(90% 45% at 100% 0%, rgba(128,44,86,.5), transparent 70%),
+    radial-gradient(80% 40% at 0% 40%, rgba(185,132,125,.22), transparent 70%),
+    radial-gradient(80% 40% at 100% 78%, rgba(128,44,86,.28), transparent 70%),
+    linear-gradient(180deg, #3D122E 0%, #2A0F22 100%);
+  --night-member-card: linear-gradient(135deg, #6A2148 0%, #2A0F22 100%);
+
+  --night-glass-panel: rgba(61,18,46,.55);   --night-glass-panel-blur: 28px; --night-glass-panel-solid: #3A1630;
+  --night-glass-light: rgba(255,255,255,.08); --night-glass-light-blur: 24px; --night-glass-light-solid: #4D253F;
+  --night-glass-field: rgba(255,255,255,.10); --night-glass-field-solid: #502A43;
+  --night-glass-bar:   rgba(42,15,34,.55);   --night-glass-bar-blur: 24px;
+
+  --night-fw-extralight: 200; --night-fw-light: 300;
+  --night-fw-regular: 400;    --night-fw-medium: 500;
+
+  /* web follows the iOS variant */
+  --night-gutter: 20px; --night-top: 64px; --night-touch: 44px;
+  --night-radius-button: 999px; --night-radius-field: 14px;
+  --night-radius-card: 24px;    --night-radius-row: 20px;
+  --night-radius-tag: 999px;    --night-radius-panel: 32px;
+  --night-radius-seal: 4px;     --night-radius-search: 14px;
+  --night-field-height: 52px;   --night-button-height: 54px;
+  --night-button-small-height: 44px;
+  --night-tabbar-shadow: 0 12px 32px rgba(0,0,0,.28);
+
+  --night-press-scale: .97; --night-press-opacity: .85; --night-press-duration: 150ms;
+  --night-search-duration: 500ms; --night-skeleton-duration: 1400ms;
+}
